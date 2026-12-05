@@ -4,8 +4,9 @@
 {
   imports = [
     ./systemPackages.nix
-    ./npm.nix
     ./gnupg.nix
     ./kitty.nix
+    ./mihomo.nix
+    ./easytier.nix
   ];
 }
