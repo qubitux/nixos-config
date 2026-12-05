@@ -1,6 +1,6 @@
 # laptop 主机：物理机（NVIDIA GTX 1050 Ti）。
 # 专属：nvidia 驱动、waybar 背光（见 home/waybar.nix 中的 host 判断）。
-{ ... }:
+{ config, ... }:
 
 {
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -24,12 +24,14 @@
   boot.kernel.sysctl."net.ipv6.conf.all.disable_ipv6" = 1;
   boot.kernel.sysctl."net.ipv6.conf.default.disable_ipv6" = 1;
 
-  networking.proxy.default = "http://192.168.1.4:7897";
+  networking.proxy.default = "http://127.0.0.1:7897";
   networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
-  # 放行 Deskflow 端口
-  networking.firewall.allowedTCPPorts = [ 24800 ];
-  networking.firewall.allowedUDPPorts = [ 24800 ];
+  # tailscale config
+  networking.firewall.allowedTCPPorts = [ ];
+  networking.firewall.allowedUDPPorts = [ config.services.tailscale.port ];
+  services.tailscale.enable = true;
+
   imports = [
     ./hardware-configuration.nix
     ../../configuration.nix
