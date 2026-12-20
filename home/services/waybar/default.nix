@@ -1,5 +1,6 @@
-# waybar 配置：home-manager 管理。
-# 生成 ~/.config/waybar/config 与 ~/.config/waybar/style.css，并链接 scripts/。
+# 组件：waybar（Wayland 顶部状态栏）
+# 作用：显示应用启动入口、蓝牙、时钟、媒体播放（mpris）、屏幕背光（仅 laptop）、U 盘、网络、内存、音量与电源菜单等系统状态并支持交互。
+# 配置：由 home/default.nix 引用，生成 ~/.config/waybar/config，链接同目录 style.css 与 scripts/（由 niri 的 spawn-at-startup 启动）。
 { lib, host, ... }:
 
 let
@@ -68,28 +69,28 @@ in
           "tooltip-format" = "Momery Usage {percentage}%";
         };
 
-	# 音频播放
-	"mpris" = {
-	    "format" = "{player_icon} {dynamic}";
-	    "format-paused" = "{status_icon} <i>{dynamic}</i>";
-	    "player-icons" = {
-		"default" = "▶";
-		"spotify" = "";
-		"firefox" = "";
-	    };
-	    "status-icons" = {
-		"paused" = "⏸";
-		"playing" = "▶";
-	    };
-	    "dynamic-order" = ["title" "artist"];
-	    "dynamic-separator" = " - ";
-	    "title-len" = 30;
-	    "artist-len" = 20;
-	    "tooltip-format" = "{player} ({status})\n{title}\n{artist}\n{album}";
-	    "on-click" = "playerctl play-pause";
-	    "on-scroll-up" = "playerctl volume 0.05+";
-	    "on-scroll-down" = "playerctl volume 0.05-";
-	};
+        # 音频播放
+        "mpris" = {
+          "format" = "{player_icon} {dynamic}";
+          "format-paused" = "{status_icon} <i>{dynamic}</i>";
+          "player-icons" = {
+            "default" = "▶";
+            "spotify" = "";
+            "firefox" = "";
+          };
+          "status-icons" = {
+            "paused" = "⏸";
+            "playing" = "▶";
+          };
+          "dynamic-order" = [ "title" "artist" ];
+          "dynamic-separator" = " - ";
+          "title-len" = 30;
+          "artist-len" = 20;
+          "tooltip-format" = "{player} ({status})\n{title}\n{artist}\n{album}";
+          "on-click" = "playerctl play-pause";
+          "on-scroll-up" = "playerctl volume 0.05+";
+          "on-scroll-down" = "playerctl volume 0.05-";
+        };
 
         # 日期时间
         clock = {
@@ -107,11 +108,11 @@ in
             default = [ "󰕿" "󰖀" "󰕾" ];
           };
           "scroll-step" = 5;
-	  "on-click" = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+          "on-click" = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           "on-scroll-up" = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+";
           "on-scroll-down" = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%-";
           "tooltip" = true;
-       };
+        };
 
         # 开关机 (电源菜单)
         "custom/power" = {
@@ -132,7 +133,7 @@ in
       });
     };
 
-    style = ./waybar/style.css;
+    style = ./style.css;
 
     # 注意：niri 已通过 config.kdl 的 spawn-at-startup "waybar" 启动，
     # 因此这里不启用 systemd，避免重复启动。
@@ -140,15 +141,15 @@ in
 
   xdg.configFile = {
     "waybar/scripts/bluetooth.sh" = {
-      source = ./waybar/scripts/bluetooth.sh;
+      source = ./scripts/bluetooth.sh;
       executable = true;
     };
     "waybar/scripts/power.sh" = {
-      source = ./waybar/scripts/power.sh;
+      source = ./scripts/power.sh;
       executable = true;
     };
     "waybar/scripts/usb.sh" = {
-      source = ./waybar/scripts/usb.sh;
+      source = ./scripts/usb.sh;
       executable = true;
     };
   };
