@@ -18,6 +18,10 @@
     ./develop/haskell.nix
     ./develop/nix.nix
     ./develop/rust.nix
+    ./develop/python.nix
+    ./develop/nodejs.nix
+    ./develop/zig.nix
+    ./develop/shell.nix
     # user services
     ./services/swaybg.nix
     ./services/waybar.nix
