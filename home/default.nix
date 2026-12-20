@@ -24,10 +24,11 @@
     ./develop/shell.nix
     # user services
     ./services/swaybg.nix
-    ./services/waybar.nix
-    ./services/wofi.nix
-    ./services/mako.nix
-    ./services/emacs.nix
+    ./services/waybar
+    ./services/wofi
+    ./services/gammastep
+    # 注：niri 配套组件（fuzzel/mako/swayidle/swaylock/udiskie/xwayland-satellite）
+    # 由 modules/desktop/niri.nix 通过 home-manager.users.xiaoqu.imports 引用。
     # internationality
     ./i18n.nix
   ];
