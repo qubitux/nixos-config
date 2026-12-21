@@ -25,7 +25,7 @@
     # user services
     ./services/swaybg.nix
     ./services/waybar
-    ./services/wofi
+    ./services/rofi
     ./services/gammastep
     # 注：niri 配套组件（fuzzel/mako/swayidle/swaylock/udiskie/xwayland-satellite）
     # 由 modules/desktop/niri.nix 通过 home-manager.users.xiaoqu.imports 引用。
