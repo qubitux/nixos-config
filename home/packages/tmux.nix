@@ -11,6 +11,8 @@
       set -ga update-environment TERM
       set -ga update-environment TERM_PROGRAM
       set -ga update-environment KITTY_WINDOW_ID
+      set -g mouse on
+      set -g history-limit 10000
     '';
     #plugins = [ with pkgs; [
     #  vim-tmux-navigator
