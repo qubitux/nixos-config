@@ -8,7 +8,7 @@
       },
       "locked": {
         "lastModified": 1796789813,
-        "narHash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc=",
+        "narHash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=",
         "type": "tarball",
         "url": "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz"
       },
