@@ -5,7 +5,6 @@
   imports = [
     ./systemPackages.nix
     ./gnupg.nix
-    ./kitty.nix
     ./mihomo.nix
     ./easytier.nix
   ];
