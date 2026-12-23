@@ -1,8 +1,9 @@
-{ pkgs, config, lib, ... }:
+# Emacs 与 Org-mode LaTeX / Kitty 图形预览运行时依赖；~/.config/doom 配置由 ~/dotfiles/doom 管理。
+{ pkgs, ... }:
 {
-	programs.emacs ={
-		enable = true;
-	};
+  programs.emacs = {
+    enable = true;
+  };
 
   # Org-mode LaTeX 公式预览（支持中文 XeLaTeX + dvisvgm）与 kitty-graphics.el 终端图片渲染依赖
   home.packages = with pkgs; [
@@ -35,21 +36,4 @@
         ;
     })
   ];
-  home.activation.cloneEmacsConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    export PATH="${pkgs.netcat-openbsd}/bin:$PATH"
-    BRANCH="doom"
-    EMACS_DIR="$HOME/.config/doom"
-    REPO_URL="git@github.com:qubitux/MyEmacs.git"
-    SSH_KEY="${config.home.homeDirectory}/.ssh/id_rsa"
-
-    # 核心修复：配置 SSH 强制非交互式运行
-    export GIT_SSH_COMMAND="${pkgs.openssh}/bin/ssh -i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null -o BatchMode=yes"
-
-    if [ ! -d "$EMACS_DIR" ]; then
-      echo "正在克隆 Emacs 配置仓库到 $EMACS_DIR ..."
-      ${pkgs.git}/bin/git clone -b "$BRANCH" "$REPO_URL" "$EMACS_DIR"
-    else
-      echo "检测到 $EMACS_DIR 已存在，跳过克隆。"
-    fi
-  '';
 }

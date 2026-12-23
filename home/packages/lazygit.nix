@@ -1,9 +1,6 @@
-# lazygit 配置：home-manager 管理。
-# 生成 ~/.config/wofi/config 与 ~/.config/wofi/style.css。
-{ ... }:
+# lazygit 二进制软件包；配置文件 ~/.config/lazygit/config.yml 由 ~/dotfiles/lazygit 管理。
+{ pkgs, ... }:
 
 {
-  programs.lazygit = {
-    enable = true;
-  };
+  home.packages = [ pkgs.lazygit ];
 }

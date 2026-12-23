@@ -8,10 +8,7 @@
     typescript-language-server     # JS / TS / JSX / TSX LSP
     vscode-langservers-extracted   # HTML / CSS / SCSS / JSON / ESLint LSP
   ];
-  # 如果用 zsh，取消下面两行注释：
-   programs.zsh.initContent = ''
-     eval "$(fnm env --use-on-cd)"
-   '';
+  # fnm 的 zsh 初始化（eval "$(fnm env --use-on-cd)"）已由 ~/dotfiles/zsh/zshrc 接管。
   # 在激活阶段自动安装 Node.js
   home.activation.installNodeViaFnm = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     export FNM_DIR="${config.home.homeDirectory}/.local/share/fnm"
