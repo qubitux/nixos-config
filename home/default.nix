@@ -22,6 +22,7 @@
     ./develop/nodejs.nix
     ./develop/zig.nix
     ./develop/shell.nix
+    ./develop/lua.nix
     # user services
     ./services/swaybg.nix
     ./services/waybar
