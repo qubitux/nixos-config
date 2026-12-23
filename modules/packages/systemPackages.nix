@@ -29,5 +29,17 @@
     EDITOR = "vim";
     VISUAL = "vim";
   };
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    # 为家目录/跨平台原生二进制提供动态共享库并固定 Nix GC-root（防止 nix-collect-garbage 回收后失效）：
+    # - ~/dotfiles/waybar/src 编译安装到 ~/.local/bin/ 的 waybar-calendar-panel（农历日历与多媒体控制面板）
+    # - ~/dotfiles/waybar/src 编译安装到 ~/.local/bin/ 的 waybar-autohide（顶边悬停自动隐藏守护进程）
+    libraries = with pkgs; [
+      gtk3
+      gtk-layer-shell
+      glib
+      cairo
+      gdk-pixbuf
+    ];
+  };
 }

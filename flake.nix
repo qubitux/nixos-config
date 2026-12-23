@@ -60,6 +60,20 @@
         };
       };
 
+      # 供 ~/dotfiles/waybar/src 在 NixOS 上编译 C11 辅助工具（waybar-calendar-panel 农历日历面板 / waybar-autohide 自动隐藏守护），
+      # 编译产物安装到 ~/.local/bin/；与系统复用同一份 pkgs，确保 ELF RPATH 与 modules/packages/systemPackages.nix 中
+      # programs.nix-ld.libraries 固定的 GC-root 库版本完全一致。
+      devShells.${system}.waybar = pkgs.mkShell {
+        nativeBuildInputs = [ pkgs.pkg-config ];
+        buildInputs = [
+          pkgs.gtk3
+          pkgs.gtk-layer-shell
+          pkgs.glib
+          pkgs.cairo
+          pkgs.gdk-pixbuf
+        ];
+      };
+
       # 独立 home-manager 配置（用于非 NixOS 系统，如 Arch Linux）。
       homeConfigurations =
         let
