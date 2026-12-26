@@ -12,6 +12,9 @@
     ./packages/codex.nix
     ./packages/cc-switch.nix
     ./packages/tmux.nix
+    ./packages/hugo.nix
+    ./packages/chezmoi.nix
+    ./packages/starship.nix
     # user develop tools
     ./develop/cpp.nix
     ./develop/go.nix
