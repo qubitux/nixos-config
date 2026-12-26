@@ -10,11 +10,7 @@
     kitty
     xwayland-satellite
     wl-clipboard
-    brightnessctl         # waybar called for brightness screen
-    playerctl             # waybar called for music
     google-chrome
-    wireplumber 	  # waybar called for audio
-    networkmanagerapplet  # waybar called for network
     pkg-config
     libnotify            # notify lib
     libtool
@@ -29,17 +25,8 @@
     EDITOR = "vim";
     VISUAL = "vim";
   };
-  programs.nix-ld = {
-    enable = true;
-    # 为家目录/跨平台原生二进制提供动态共享库并固定 Nix GC-root（防止 nix-collect-garbage 回收后失效）：
-    # - ~/dotfiles/waybar/src 编译安装到 ~/.local/bin/ 的 waybar-calendar-panel（农历日历与多媒体控制面板）
-    # - ~/dotfiles/waybar/src 编译安装到 ~/.local/bin/ 的 waybar-autohide（顶边悬停自动隐藏守护进程）
-    libraries = with pkgs; [
-      gtk3
-      gtk-layer-shell
-      glib
-      cairo
-      gdk-pixbuf
-    ];
-  };
+  # 允许运行未 patch 的第三方通用 Linux 动态链接二进制；
+  # 注：Waybar C11 工具（~/.local/bin/waybar-*）由 Nix gcc-wrapper 编译自带 RUNPATH，
+  # 其编译期依赖与运行时共享库 GC-root 均已收敛至 home/develop/waybar.nix，无需在此重复声明。
+  programs.nix-ld.enable = true;
 }

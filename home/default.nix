@@ -26,6 +26,7 @@
     ./develop/zig.nix
     ./develop/shell.nix
     ./develop/lua.nix
+    ./develop/waybar.nix
     # user services
     ./services/swaybg.nix
     ./services/waybar
